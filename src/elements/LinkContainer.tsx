@@ -7,7 +7,7 @@ import LinkButton from "./LinkButton";
 const LinkContainer: React.FC = () => {
   return (
     <div className="central-container link-container">
-      {LinkData.map((linkGroup, index) => (
+      {LinkData.map((linkGroup) => (
         <div
           id={`linkGroup-${linkGroup.id}`}
           className="central-container link-group-container"
