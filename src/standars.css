@@ -1,0 +1,49 @@
+:root {
+  --font1: "Slate Medium";
+  --font2: "Slate";
+  --font3: "Slate Italic", sans-serif;
+  --font-size-small: 0.751rem;
+  --max-width: 500px;
+  --max0-width-small: 200px;
+  --btt-min-width: 280px;
+  --btt-height: 50px;
+  --logo-size: 24px;
+}
+
+:root {
+  font-size: 16px; /* base para rem */
+}
+
+h1 {
+  font-size: 2.5rem; /* примерно 40px */
+  font-family: var(--font1);
+}
+
+h2 {
+  font-size: 1.5rem; /* около 24px */
+  font-family: var(--font1);
+}
+
+p {
+  font-size: 1rem; /* base 16px */
+  font-family: var(--font1);
+  text-align: center;
+}
+
+button {
+  width: fit-content;
+  height: fit-content;
+  border-radius: 0px;
+  margin: 0px;
+  padding: 0px;
+  background-color: transparent;
+  border: none;
+}
+button:hover {
+  border: none;
+}
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}

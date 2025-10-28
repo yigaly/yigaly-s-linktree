@@ -1,0 +1,13 @@
+.section-container {
+  max-width: var(--max-width);
+  gap: 20px;
+  z-index: 9999;
+}
+.section-group {
+  gap: 40px;
+}
+
+.section-container p {
+  margin-left: 20px;
+  margin-right: 20px;
+}

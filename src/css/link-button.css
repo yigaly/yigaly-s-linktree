@@ -1,0 +1,65 @@
+.link-button {
+  height: var(--btt-height);
+  width: 100%;
+  min-width: var(--btt-min-width);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+
+  padding: 12px 20px;
+  border: none;
+  border-radius: 8px;
+  margin-top: 0px;
+  margin-bottom: 0px;
+  cursor: pointer;
+
+  /* Define qué propiedades transicionan */
+  transition-property: background-color, transform, box-shadow, height,
+    margin-top, margin-bottom;
+  /* Duración para todas */
+  transition-duration: 0.3s;
+  /* Delay para cada propiedad en el mismo orden */
+  transition-delay: 0s, 0s, 0s, 0.2s, 0.3s, 0.3s;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+.link-button:hover {
+  background-color: var(--btt-color-hover);
+  box-shadow: 0 8px 20px rgba(0, 123, 255, 0.6), 0 0 15px rgba(0, 123, 255, 0.5);
+  height: calc(var(--btt-height) + 20px);
+  margin-top: 20px;
+  margin-bottom: 20px;
+
+  animation: float 2s ease-in-out infinite;
+}
+
+.default-class {
+  background-color: var(--btt-color);
+}
+
+.link-button-logo {
+  position: absolute;
+  left: 15px;
+  flex-shrink: 0;
+}
+
+.link-button-logo2 {
+  position: absolute;
+  right: 15px;
+  flex-shrink: 0;
+}
+.logo-icon {
+  width: var(--logo-size);
+  height: var(--logo-size);
+  fill: var(--logo-color);
+  color: var(--logo-color);
+}
+
+.main-class-1 {
+  background-color: #34a853;
+  animation: shake 5s ease-in-out infinite;
+}
+.main-class-1:hover {
+  background-color: #4caf70;
+}

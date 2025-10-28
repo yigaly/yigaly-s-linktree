@@ -1,0 +1,19 @@
+.link-container {
+  gap: 30px;
+}
+
+.link-group-container {
+  gap: 10px;
+}
+
+.link-group-container p {
+  width: 100%;
+  max-width: 300px;
+  font-size: 14px;
+}
+
+.link-group {
+  gap: 10px;
+  width: fit-content;
+  padding: 10px;
+}
