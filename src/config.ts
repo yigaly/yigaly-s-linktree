@@ -4,6 +4,7 @@ const config = {
   },
   ui: {
     useDarkTheme: false,
+    music: "enlace a musiquita"
   },
 };
 

@@ -1,33 +1,35 @@
 import React, { useRef } from "react";
 
-interface SoundButtonProps
-  extends React.ButtonHTMLAttributes<HTMLButtonElement> {}
+const basePath = import.meta.env.BASE_URL || "/";
 
-const SoundButton: React.FC<SoundButtonProps> = ({
+const SoundButton: React.FC<React.ButtonHTMLAttributes<HTMLButtonElement>> = ({
   onClick,
   children,
   ...rest
 }) => {
-  const clickSoundRef = useRef<HTMLAudioElement | null>(null);
-
-  if (!clickSoundRef.current) {
-    clickSoundRef.current = new Audio("/sound/click2.wav");
-  }
+  const audioRef = useRef<HTMLAudioElement>(null);
 
   const handleClick = (e: React.MouseEvent<HTMLButtonElement>) => {
-    clickSoundRef.current!.pause();
-    clickSoundRef.current!.currentTime = 0;
-    clickSoundRef.current!.play().catch(() => {});
-
-    if (onClick) {
-      onClick(e);
+    if (audioRef.current) {
+      audioRef.current.pause();
+      audioRef.current.currentTime = 0;
+      audioRef.current.play().catch(() => {});
     }
+
+    if (onClick) onClick(e);
   };
 
   return (
-    <button {...rest} onClick={handleClick}>
-      {children}
-    </button>
+    <>
+      <audio
+        ref={audioRef}
+        src={`${basePath}sound/click2.wav`}
+        preload="auto"
+      />
+      <button {...rest} onClick={handleClick}>
+        {children}
+      </button>
+    </>
   );
 };
 

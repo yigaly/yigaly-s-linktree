@@ -11,10 +11,10 @@ import Background from "./elements/Background";
 
 function App() {
   const [theme, setTheme] = useState<"light" | "dark">("light");
-
   const [isPlaying, setIsPlaying] = useState(false);
-
   const audioRef = useRef<HTMLAudioElement | null>(null);
+
+  const basePath = import.meta.env.BASE_URL || "/";
 
   useEffect(() => {
     document.body.setAttribute("data-theme", theme);
@@ -22,16 +22,18 @@ function App() {
 
   useEffect(() => {
     if (!audioRef.current) {
-      audioRef.current = new Audio("/music/music1.mp3");
+      audioRef.current = new Audio(`${basePath}music/music1.mp3`); // Nota: no slash extra después de basePath
       audioRef.current.loop = true;
     }
 
     if (isPlaying) {
-      audioRef.current.play();
+      audioRef.current.play().catch((e) => {
+        console.error("Error al reproducir audio:", e);
+      });
     } else {
       audioRef.current.pause();
     }
-  }, [isPlaying]);
+  }, [isPlaying, basePath]);
 
   const toggleMusic = () => {
     setIsPlaying((prev) => !prev);
